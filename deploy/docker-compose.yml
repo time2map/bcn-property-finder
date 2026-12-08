@@ -1,0 +1,47 @@
+# Production stack on the VPS (/opt/livability). Deployed by .github/workflows/deploy.yml.
+# Only Caddy is exposed; OTP2 and the edge API live on the internal network (TODO-059).
+services:
+  otp:
+    image: docker.io/opentripplanner/opentripplanner:2.5.0_2024-01-02T09-25
+    restart: unless-stopped
+    volumes:
+      - ./otp/data:/var/opentripplanner
+    environment:
+      # 2g fits the 2 vCPU / 4 GB VPS (graph build and serving don't run at once — update-graph.sh).
+      JAVA_TOOL_OPTIONS: "-Xmx2g"
+    command: ["--load", "--serve"]
+    networks: [internal]
+
+  api:
+    build: ./api
+    restart: unless-stopped
+    environment:
+      OTP_URL: http://otp:8080
+      CACHE_DIR: /cache
+      ALLOWED_ORIGIN: https://livability.time2map.com
+      PORT: 8787
+    volumes:
+      - ./cache:/cache
+    depends_on: [otp]
+    networks: [internal]
+
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - ./www:/srv/www:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on: [api]
+    networks: [internal]
+
+networks:
+  internal: {}
+
+volumes:
+  caddy_data: {}
+  caddy_config: {}

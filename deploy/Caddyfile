@@ -1,0 +1,27 @@
+# Caddy on the VPS: the static frontend + the edge API (TODO-059). TLS certificates are
+# issued automatically (Let's Encrypt) once the DNS A records point at this server.
+
+livability.time2map.com {
+	root * /srv/www
+	encode zstd gzip
+
+	# Vite-hashed assets and versioned data files (?v=<hash>) can be cached forever.
+	@immutable path /assets/* /data/*
+	header @immutable Cache-Control "public, max-age=31536000, immutable"
+
+	# The HTML shell must revalidate so a deploy is picked up immediately.
+	@html path / /index.html
+	header @html Cache-Control "no-cache"
+
+	# SPA fallback.
+	try_files {path} /index.html
+	file_server
+}
+
+# Only the isochrone endpoint is public; everything else on this host is 404.
+# The edge API adds CORS, caching and rate limiting in front of OTP2.
+otp.time2map.com {
+	@isochrone path /otp/traveltime/isochrone
+	reverse_proxy @isochrone api:8787
+	respond 404
+}
