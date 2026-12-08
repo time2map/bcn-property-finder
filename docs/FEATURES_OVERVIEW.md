@@ -102,7 +102,7 @@ Source of truth for order: [ROADMAP.md](ROADMAP.md). A1 + A2 are the minimum bef
 | A3 | TODO-055 Own basemap, static metro, Catastro offline | A1 |
 | A4 | TODO-057 CI gate, branch previews, data out of git | A1 |
 | A5 | TODO-058 remainder (cache headers, Lighthouse) | A1 |
-| — | TODO-059 Edge API for the personal mode (isochrone cache, vision proxy) | A1; design only, when isochrones go public |
+| — | 059 Edge API for the personal mode (isochrone cache, vision proxy) | A1; isochrone cache deployed 2026-12-08, vision proxy not built |
 
 ### Later (unordered)
 | Feature | Idea |

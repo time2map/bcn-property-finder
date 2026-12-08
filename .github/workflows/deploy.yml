@@ -1,18 +1,17 @@
-name: Deploy to GitHub Pages
+name: Deploy to the VPS
+
+# Builds the frontend and rsyncs it to the VPS (/opt/livability), together with the server
+# stack (deploy/: Caddy + OTP2 + edge API). One-time server setup: docs/DEPLOYMENT.md.
+# The old GitHub Pages deploy was replaced by this workflow when the stack moved to the VPS.
 
 on:
   push:
     branches: [main]
   workflow_dispatch:
 
-permissions:
-  contents: read
-  pages: write
-  id-token: write
-
 concurrency:
-  group: pages
-  cancel-in-progress: true
+  group: vps
+  cancel-in-progress: false # never cancel mid-rsync / mid compose up
 
 jobs:
   build:
@@ -34,40 +33,66 @@ jobs:
         working-directory: frontend
         # Public, non-secret config lives in frontend/.env.production. Only client keys that must
         # reach the browser are injected here from repo secrets, keeping them out of git.
-        # The TMB keys power the metro layer; if unset, the map still works, metro just won't load.
         env:
           VITE_TMB_APP_ID: ${{ secrets.VITE_TMB_APP_ID }}
           VITE_TMB_APP_KEY: ${{ secrets.VITE_TMB_APP_KEY }}
           # Address search in the search box; if unset, only areas are searchable. The key ends up in the
           # public bundle, so restrict it by HTTP referrer in the Geoapify dashboard.
           VITE_GEOAPIFY_API_KEY: ${{ secrets.VITE_GEOAPIFY_API_KEY }}
-          # Only the upstream repo owns livability.time2map.com (base '/'). A fork is served from
-          # https://<owner>.github.io/<repo>/, so its assets live under that subpath.
-          # The public address printed on the share images and used in their link previews (TODO-063): the custom
-          # domain upstream, the github.io address on a fork.
-          VITE_SITE_URL: ${{ github.repository == 'time2map/bcn-property-finder' && 'https://livability.time2map.com' || format('https://{0}.github.io/{1}', github.repository_owner, github.event.repository.name) }}
-          VITE_BASE: ${{ github.repository == 'time2map/bcn-property-finder' && '/' || format('/{0}/', github.event.repository.name) }}
-        run: |
-          # The custom domain is claimed in the upstream repo's Pages settings, never by a fork's build.
-          if [ "$GITHUB_REPOSITORY" != "time2map/bcn-property-finder" ]; then rm -f public/CNAME; fi
-          npm run build
+        run: npm run build
 
       - name: Check the bundle size
         working-directory: frontend
         # The JavaScript loaded at start must stay within the budget in frontend/package.json (TODO-058).
         run: npm run check:bundle
 
-      - uses: actions/upload-pages-artifact@v3
+      - name: Run the edge API tests
+        working-directory: backend/api
+        run: npm test
+
+      - uses: actions/upload-artifact@v4
         with:
+          name: dist
           path: frontend/dist
+          retention-days: 7
 
   deploy:
     needs: build
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deploy.outputs.page_url }}
+    # Only the upstream repo holds the VPS secrets; forks build (and test) but don't deploy.
+    if: github.repository == 'time2map/bcn-property-finder'
     steps:
-      - name: Deploy
-        id: deploy
-        uses: actions/deploy-pages@v4
+      - uses: actions/checkout@v4
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: dist
+          path: dist
+
+      - name: Set up SSH
+        env:
+          VPS_SSH_KEY: ${{ secrets.VPS_SSH_KEY }}
+          VPS_HOST: ${{ secrets.VPS_HOST }}
+        run: |
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$VPS_SSH_KEY" > ~/.ssh/id_ed25519
+          chmod 600 ~/.ssh/id_ed25519
+          ssh-keyscan -H "$VPS_HOST" >> ~/.ssh/known_hosts
+
+      - name: Rsync to the VPS
+        env:
+          VPS_HOST: ${{ secrets.VPS_HOST }}
+          VPS_USER: ${{ secrets.VPS_USER }}
+        run: |
+          TARGET="$VPS_USER@$VPS_HOST"
+          rsync -az --delete dist/ "$TARGET:/opt/livability/www/"
+          rsync -az deploy/docker-compose.yml deploy/Caddyfile deploy/update-graph.sh "$TARGET:/opt/livability/"
+          rsync -az --delete backend/api/ "$TARGET:/opt/livability/api/"
+          rsync -az backend/otp/data/otp-config.json backend/otp/data/router-config.json "$TARGET:/opt/livability/otp/data/"
+
+      - name: Restart the stack
+        env:
+          VPS_HOST: ${{ secrets.VPS_HOST }}
+          VPS_USER: ${{ secrets.VPS_USER }}
+        run: |
+          ssh "$VPS_USER@$VPS_HOST" 'cd /opt/livability && docker compose build api && docker compose up -d'
