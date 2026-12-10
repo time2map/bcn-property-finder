@@ -39,8 +39,9 @@ jobs:
           # Address search in the search box; if unset, only areas are searchable. The key ends up in the
           # public bundle, so restrict it by HTTP referrer in the Geoapify dashboard.
           VITE_GEOAPIFY_API_KEY: ${{ secrets.VITE_GEOAPIFY_API_KEY }}
-          # Repo variable overrides .env.production (e.g. the VPS preview hostname).
-          VITE_OTP_URL: ${{ vars.VITE_OTP_URL || 'https://otp.time2map.com' }}
+          # The kimi preview branch serves the frontend and isochrone API on the provider hostname;
+          # main uses the production isochrone host (or the VITE_OTP_URL repo variable).
+          VITE_OTP_URL: ${{ github.ref_name == 'kimi' && 'https://1ii2k82.cserverhost.cloud' || (vars.VITE_OTP_URL || 'https://otp.time2map.com') }}
         run: npm run build
 
       - name: Check the bundle size
