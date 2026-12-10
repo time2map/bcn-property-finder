@@ -39,6 +39,8 @@ jobs:
           # Address search in the search box; if unset, only areas are searchable. The key ends up in the
           # public bundle, so restrict it by HTTP referrer in the Geoapify dashboard.
           VITE_GEOAPIFY_API_KEY: ${{ secrets.VITE_GEOAPIFY_API_KEY }}
+          # Single-domain setup: the edge API is proxied on the same origin as the frontend.
+          VITE_OTP_URL: https://livability.time2map.com
         run: npm run build
 
       - name: Check the bundle size

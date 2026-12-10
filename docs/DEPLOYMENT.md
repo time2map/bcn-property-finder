@@ -9,8 +9,7 @@ deploys automatically (`.github/workflows/deploy.yml`).
 ```
                     ┌─────────────────────────── VPS (Ubuntu 26.04, 2 vCPU / 4 GB) ──┐
  https://livability ──►  Caddy :443 ──► /opt/livability/www (static frontend, rsync) │
- https://otp.time2map ─►  Caddy :443 ──► edge API :8787 ──► OTP2 :8080 (graph.obj)   │
-                    │        (only /otp/traveltime/isochrone is proxied; the rest 404)│
+ (single domain)    ──►  /otp/traveltime/isochrone ──► edge API :8787 ──► OTP2 :8080│
                     └──────────────────────────────────────────────────────────────────┘
 ```
 
@@ -33,11 +32,11 @@ image is amd64-only, which IONOS is).
 
 ### 2. DNS
 
-In the time2map.com DNS zone, point both names at the server IP (A records; AAAA if you get IPv6):
+In the time2map.com DNS zone, point the site name at the server IP (A record; AAAA if you get IPv6).
+The isochrone API is served on the same domain, so no separate `otp` record is needed:
 
 ```
 livability.time2map.com   A   <server IP>
-otp.time2map.com          A   <server IP>
 ```
 
 Remove the old GitHub Pages records for `livability` (CNAME to `<owner>.github.io`) at the same time,
@@ -84,9 +83,9 @@ ssh <user>@<server>
 
 ```bash
 curl -s https://livability.time2map.com/ | head -3                 # the HTML shell
-curl -s "https://otp.time2map.com/otp/traveltime/isochrone?location=41.387,2.170&cutoff=PT30M&modes=WALK,TRANSIT&time=2026-12-14T09:00:00%2B01:00" | head -c 200
+curl -s "https://livability.time2map.com/otp/traveltime/isochrone?location=41.387,2.170&cutoff=PT30M&modes=WALK,TRANSIT&time=2026-12-14T09:00:00%2B01:00" | head -c 200
 # second identical call should come from the cache (faster; x-cache: hit in the headers)
-curl -sI "https://otp.time2map.com/otp/traveltime/isochrone?location=41.387,2.170&cutoff=PT30M&modes=WALK,TRANSIT" | grep -i x-cache
+curl -sI "https://livability.time2map.com/otp/traveltime/isochrone?location=41.387,2.170&cutoff=PT30M&modes=WALK,TRANSIT" | grep -i x-cache
 ```
 
 Then open the site, draw a daily-trip isochrone and check it renders.
