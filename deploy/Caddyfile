@@ -19,13 +19,12 @@
 }
 
 livability.time2map.com {
-	import static_frontend
-}
-
-# Only the isochrone endpoint is public; everything else on this host is 404.
-# The edge API adds CORS, caching and rate limiting in front of OTP2.
-otp.time2map.com {
-	@isochrone path /otp/traveltime/isochrone
-	reverse_proxy @isochrone api:8787
-	respond 404
+	# Only the isochrone endpoint is proxied to the edge API (cache, rate limit, queue);
+	# the rest of the host serves the static SPA.
+	handle /otp/traveltime/isochrone {
+		reverse_proxy api:8787
+	}
+	handle {
+		import static_frontend
+	}
 }

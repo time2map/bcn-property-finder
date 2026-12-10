@@ -52,13 +52,13 @@ bcn-livability/
 ## Deployment
 
 - **Production:** https://livability.time2map.com on our own VPS (IONOS, Ubuntu 26.04, Docker Compose from
-  `deploy/`): Caddy serves the static frontend and proxies `otp.time2map.com` to the edge API, which
-  fronts OTP2 (059). One-time server setup and operations: `docs/DEPLOYMENT.md`.
+  `deploy/`): Caddy serves the static frontend and proxies `/otp/traveltime/isochrone` on the same host
+  to the edge API, which fronts OTP2 (059). One-time server setup and operations: `docs/DEPLOYMENT.md`.
 - **CI:** every push to `main` builds the frontend, runs `npm run check:bundle` and the edge API tests,
   then rsyncs the site and the server stack to the VPS over SSH and restarts the compose stack.
 - **Build config:** `frontend/.env.production` (committed, public values only). The TMB keys are injected from
   repo secrets `VITE_TMB_APP_ID` / `VITE_TMB_APP_KEY`; without them the metro layer just doesn't load.
-- **Isochrone in production:** `VITE_FEATURE_ISOCHRONE=true`, `VITE_OTP_URL=https://otp.time2map.com` →
+- **Isochrone in production:** `VITE_FEATURE_ISOCHRONE=true`, `VITE_OTP_URL=https://livability.time2map.com` →
   the edge API (cache, 10 req/min per IP, ≤ 2 concurrent OTP calls). OTP2 has no public port. The OTP graph
   is rebuilt weekly on the server (`deploy/update-graph.sh`, cron), which also wipes the isochrone cache.
 - **Not deployed:** pin travel times (flag `PINS` off), screenshot parsing (flag `SCREENSHOT` off; the
