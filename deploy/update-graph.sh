@@ -29,7 +29,7 @@ curl -fL -o "$DATA/rodalies-gtfs.zip" \
 
 echo "==> OSM extract (Catalonia → Barcelona bbox, same cut as feature 004a)"
 curl -fL -o /tmp/catalonia.osm.pbf \
-  "https://download.geofabrik.de/europe/spain/catalonia-latest.osm.pbf"
+  "https://download.geofabrik.de/europe/spain/catalonia/catalonia-latest.osm.pbf"
 osmium extract --bbox 1.90,41.25,2.35,41.65 --set-bounds \
   -o "$DATA/barcelona.osm.pbf.new" /tmp/catalonia.osm.pbf
 mv "$DATA/barcelona.osm.pbf.new" "$DATA/barcelona.osm.pbf"
