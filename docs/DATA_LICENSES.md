@@ -102,11 +102,11 @@ come back automatically if the breach is cured within 30 days of discovery. So *
 | Heat layers of the Atles de resiliència (Open Data BCN, CC BY 4.0) | fetched, not used |
 | ICGC municipalities 1:100 000 (CC BY 4.0) | used to join prices, and for the municipality outlines in `areas.geojson` (item 6) |
 
-### 3.4 Personal mode (flags off in production)
+### 3.4 Personal mode (the isochrone is public since 2026-12-08; pins and screenshots stay off)
 
 | Data | Terms |
 |---|---|
-| OTP2 with TMB GTFS (TMB licence), FGC GTFS, Rodalies GTFS (Mobility Database mirror of Renfe data, Renfe open-data terms, **verify**), OSM | runs locally only; if it is ever deployed (TODO-059), the TMB and Renfe terms apply to the routing results |
+| OTP2 with TMB GTFS (TMB licence), FGC GTFS (CC BY 4.0), Rodalies GTFS (Mobility Database mirror of Renfe data, Renfe open-data terms, **verify**), OSM (ODbL) | **Deployed since 2026-12-08** (059): the public isochrone on the VPS is computed from these feeds, so the TMB and Renfe terms apply to the routing results. TMB is closed (terms accepted, item 4; the licence covers derivative works, and the credit in the dialog stands). FGC is CC BY 4.0. **Rodalies/Renfe terms are still to verify** — until then the daily-trip isochrone rides on the same assumption as the local mode |
 | Idealista HAR scrape → `idealista_prices.geojson` | against Idealista's terms; personal research only; never publish |
 | Idealista HTML parser, screenshot → Claude Vision | the user's own page or screenshot; Anthropic receives the image; fine for personal use |
 

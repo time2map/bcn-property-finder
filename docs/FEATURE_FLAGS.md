@@ -11,7 +11,7 @@ They are build-time values: changing one needs a rebuild or a dev-server restart
 
 | Flag | What it gates in the code | Production | Plan |
 |------|---------------------------|------------|------|
-| `VITE_FEATURE_ISOCHRONE` | the Daily trip condition (078: "+ Daily trip", pick on the map, draggable marker), `IsochroneLayer`, `useIsochrone` (OTP2); with an isochrone drawn, buildings, area ranks and best zones cover only the commute zone and the colours are stretched over it (077) | off | needs a hosted OTP2 |
+| `VITE_FEATURE_ISOCHRONE` | the Daily trip condition (078: "+ Daily trip", pick on the map, draggable marker), `IsochroneLayer`, `useIsochrone` (OTP2); with an isochrone drawn, buildings, area ranks and best zones cover only the commute zone and the colours are stretched over it (077) | **on** | public since 2026-12-08: OTP2 on the VPS behind the edge API (059), `VITE_OTP_URL=https://otp.time2map.com` |
 | `VITE_FEATURE_EXCLUSIONS` | `ExclusionLayer`, `ExclusionDraw`, `ExclusionControls`; exclusions in best zones | off | soon |
 | `VITE_FEATURE_PINS` | `ComparePane`, `AddPinButton`, `PinLayer`, `PinAccuracyLayer`, `WalkabilityLayer`, add-pin click mode, mobile Map/Compare toggle | off | later |
 | `VITE_FEATURE_SCREENSHOT` | `ScreenshotDropZone` around the map; the Claude Vision call (the SDK is left out of the bundle when off) | off | later: the API key must not reach the browser |

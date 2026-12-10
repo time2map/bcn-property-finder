@@ -33,29 +33,39 @@ needs a backend: OpenTripPlanner 2 in Docker, plus Geoapify / Overpass / Anthrop
 ```
 bcn-livability/
 ├── frontend/                React SPA (see below)
-├── backend/                 OTP2 via Docker Compose: personal mode only, not deployed
-│   ├── docker-compose.yml   opentripplanner 2.5.0, port 8080, -Xmx2g, --load --serve
+├── backend/                 OTP2 + edge API. Local: personal mode via docker-compose. Deployed on the VPS (deploy/)
+│   ├── docker-compose.yml   local OTP2: opentripplanner 2.5.0, port 8080, -Xmx2g, --load --serve
+│   ├── api/                 edge API (059): Node 22, zero deps; cached + rate-limited isochrones in front of OTP2; node --test
 │   └── otp/
 │       ├── download-gtfs.sh GTFS feeds (TMB credentials from backend/.env)
 │       └── data/            otp-config.json, router-config.json (committed); GTFS zips, OSM PBF, graph (gitignored)
+├── deploy/                  production stack for the VPS: docker-compose.yml (caddy + api + otp), Caddyfile,
+│                            bootstrap.sh (one-time server setup), update-graph.sh (weekly GTFS/OSM + graph rebuild)
 ├── scripts/                 offline data pipeline (Python, plus two shell scripts and one Node script); tests: scripts/test_*.py
 ├── data/                    raw and intermediate datasets (gitignored as a whole)
-├── docs/                    product brief, architecture, design, flags, features/, RAW_IDEAS.md, MS1-Plan.md
+├── docs/                    product brief, architecture, design, flags, deployment, features/, RAW_IDEAS.md, MS1-Plan.md
 ├── seo/keywords.md          SEO keyword research
 ├── local-docs/              personal notes and drafts (gitignored)
-└── .github/workflows/deploy.yml   GitHub Pages deploy on every push to main
+└── .github/workflows/deploy.yml   build + rsync to the VPS on every push to main
 ```
 
 ## Deployment
 
-- **Production:** https://livability.time2map.com, on GitHub Pages (`frontend/public/CNAME`). Every push to `main`
-  runs `npm ci && npm run build` in `frontend/` and publishes `frontend/dist`. There is no staging.
+- **Production:** https://livability.time2map.com on our own VPS (IONOS, Ubuntu 26.04, Docker Compose from
+  `deploy/`): Caddy serves the static frontend and proxies `otp.time2map.com` to the edge API, which
+  fronts OTP2 (059). One-time server setup and operations: `docs/DEPLOYMENT.md`.
+- **CI:** every push to `main` builds the frontend, runs `npm run check:bundle` and the edge API tests,
+  then rsyncs the site and the server stack to the VPS over SSH and restarts the compose stack.
 - **Build config:** `frontend/.env.production` (committed, public values only). The TMB keys are injected from
   repo secrets `VITE_TMB_APP_ID` / `VITE_TMB_APP_KEY`; without them the metro layer just doesn't load.
-- **Not deployed:** OTP2, so the isochrone and pin travel times cannot work in production; their flags are off
-  there. The Idealista price-dot file is gitignored, so that layer is local-only.
-- **Planned (scale track, TODO-054…058):** our own server as origin behind a CDN cache, data under versioned
-  immutable paths, own basemap, static metro, CI gate and branch previews. Until then the above is what runs.
+- **Isochrone in production:** `VITE_FEATURE_ISOCHRONE=true`, `VITE_OTP_URL=https://otp.time2map.com` →
+  the edge API (cache, 10 req/min per IP, ≤ 2 concurrent OTP calls). OTP2 has no public port. The OTP graph
+  is rebuilt weekly on the server (`deploy/update-graph.sh`, cron), which also wipes the isochrone cache.
+- **Not deployed:** pin travel times (flag `PINS` off), screenshot parsing (flag `SCREENSHOT` off; the
+  `POST /parse-listing` half of 059 is not built). The Idealista price-dot file is gitignored, so that layer
+  is local-only.
+- **Planned (scale track, TODO-054…058):** the own-server part is done (this section); still open: a CDN
+  cache in front, data under versioned immutable paths, own basemap, static metro, CI gate and branch previews.
 - **Bundle:** with `VITE_FEATURE_SCREENSHOT` off, the dynamic import of the Anthropic provider is
   dead-code-eliminated, so the SDK and the key never ship (`services/vision/visionService.ts`).
 
@@ -413,7 +423,7 @@ flag and no saved settings (`hasSavedSettings()`); "Change" in the panel reopens
   and profile, `dist/share/<profile>/<barri>/index.html` (own Open Graph tags + redirect to the map) and `.jpg`
   (`@napi-rs/canvas`, the same drawing code the browser uses). `VITE_SITE_URL` sets the public address in them. "Save image"
   on the building card draws the 4:5 picture in the browser from the live map (code loaded on the first click).
-- **Initial JavaScript is budgeted** (`bundleBudget.initialJsGzipKB` in `frontend/package.json`, 535 KB gzip, now
+- **Initial JavaScript is budgeted** (`bundleBudget.initialJsGzipKB` in `frontend/package.json`, 550 KB gzip, now
   ~530.5; raised from 500 for i18next, TODO-065, and from 530 for the building card awards and the retiree profile, 070 and 069): `npm run check:bundle` runs in the deploy workflow after the build. Code that most visitors never run is
   loaded on demand: Best zones (h3-js, turf), the isochrone / exclusion / pin / Idealista layers, terra-draw.
   Keep h3-js and turf's union / difference / buffer out of modules that load at start (`bestZonesConfig.ts`,
@@ -537,7 +547,7 @@ build, committed) and `frontend/.env.test` (all flags on). Every default below i
 
 | Variable | Default | Purpose |
 |---|---|---|
-| `VITE_OTP_URL` | http://localhost:8080 | OTP2 base URL |
+| `VITE_OTP_URL` | http://localhost:8080 | OTP2 base URL; in production the edge API on the VPS (https://otp.time2map.com, 059) |
 | `VITE_OTP_DEPARTURE_TIME` | 09:00:00 | departure, next Monday, Madrid time |
 | `VITE_OTP_TRANSIT_MODES` | WALK,SUBWAY,BUS,TRAM,RAIL | transit modes for routing (OTP2 v1 `TRANSIT` is broken) |
 | `VITE_OTP_TRANSIT_ITINERARIES` | 3 | transit alternatives; the fastest is used |
@@ -567,7 +577,7 @@ More constants are documented in each script's docstring.
 | Catastro Sede (link) | BuildingCard, "Open in Catastro" | public | link only |
 | Idealista | Best zones links | public | URL only (`shape=` search) |
 | Google Maps (link) | right-click menu | public | link only |
-| OpenTripPlanner 2 | isochrone, pin travel times | flags `ISOCHRONE`, `PINS` | self-hosted Docker, not deployed |
+| OpenTripPlanner 2 | isochrone, pin travel times | flags `ISOCHRONE`, `PINS` | self-hosted: local Docker; on the VPS behind the edge API (059), no public port |
 | Geoapify geocoding | parsed listings → coordinates | flags `SCREENSHOT` / `PINS` | key required |
 | Overpass API | street geometry for the accuracy area | flags `SCREENSHOT` / `PINS` | public endpoint |
 | Anthropic API | Claude Vision screenshot parsing | flag `SCREENSHOT` | key in the browser: local use only |
@@ -576,7 +586,7 @@ More constants are documented in each script's docstring.
 
 Mass-market UX (050, 031, 051, 052, 053) is done and on in production.
 Infrastructure for the launch: TODO-054 (hosting), 055 (basemap, metro, Catastro offline), 056 (observability), 057 (CI,
-data out of git), 058 (worker scoring, bundle budget), 059 (API for the personal mode, design only).
+data out of git), 058 (worker scoring, bundle budget), 059 (edge API: the isochrone half is deployed, the vision proxy is not).
 See `docs/ROADMAP.md`.
 
 ## Known leftovers (code still to clean up)

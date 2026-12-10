@@ -1,0 +1,14 @@
+{
+  "name": "bcn-livability-api",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Edge API in front of OTP2 (TODO-059): cached, rate-limited isochrones. Zero runtime dependencies.",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node --test 'test/*.test.mjs'"
+  }
+}

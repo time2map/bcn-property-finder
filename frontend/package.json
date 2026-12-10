@@ -63,6 +63,6 @@
     "vitest": "^4.1.11"
   },
   "bundleBudget": {
-    "initialJsGzipKB": 535
+    "initialJsGzipKB": 550
   }
 }

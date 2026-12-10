@@ -51,7 +51,7 @@ in the order given.
 | A3 | [TODO-055](features/TODO-055-static-third-party-dependencies.md) own basemap, static metro, Catastro offline | A1 | third-party servers are the next thing to break; before Show HN |
 | A4 | [TODO-057](features/TODO-057-ci-gate-previews-data-out-of-git.md) CI gate, branch previews, data out of git | A1 | safe hotfixes under load |
 | A5 | [TODO-058](features/TODO-058-frontend-performance-budget.md) remainder: cache headers, Lighthouse ≥ 80, a real low-end phone | A1 | mobile traffic from press |
-| — | [TODO-059](features/TODO-059-edge-api-personal-mode.md) API for the personal mode | A1 | design only; when isochrones go public |
+| — | [059](features/059-edge-api-personal-mode.md) API for the personal mode | A1 | isochrone half deployed 2026-12-08; vision proxy not built |
 
 ### Product and content
 
