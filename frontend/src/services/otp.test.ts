@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest'
-import { fetchOtpIsochrone, fetchOtpDuration, getNextMondayMadridISO } from './otp'
+import { fetchOtpIsochrone, fetchOtpDuration, getNextMondayMadridISO, OtpError } from './otp'
 
 const MULTIPOLYGON = {
   type: 'MultiPolygon' as const,
@@ -79,6 +79,12 @@ describe('fetchOtpIsochrone', () => {
   it('throws on non-ok response', async () => {
     vi.mocked(fetch).mockResolvedValue({ ok: false, status: 503 } as Response)
     await expect(fetchOtpIsochrone([2.17, 41.38], 30)).rejects.toThrow('OTP 503')
+  })
+
+  it('throws an OtpError carrying the HTTP status on 429', async () => {
+    vi.mocked(fetch).mockResolvedValue({ ok: false, status: 429 } as Response)
+    await expect(fetchOtpIsochrone([2.17, 41.38], 30)).rejects.toBeInstanceOf(OtpError)
+    await expect(fetchOtpIsochrone([2.17, 41.38], 30)).rejects.toMatchObject({ status: 429 })
   })
 })
 

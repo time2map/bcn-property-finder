@@ -6,6 +6,8 @@ import { MantineProvider } from '@mantine/core'
 import App from './App'
 import { useStore } from './store'
 import { useSearchStore } from './store/searchStore'
+import { useIsochrone } from './hooks/useIsochrone'
+import { OtpError } from './services/otp'
 
 vi.mock('@mantine/core', async () => {
   const actual = await vi.importActual<typeof import('@mantine/core')>('@mantine/core')
@@ -101,6 +103,22 @@ describe('App (integration)', () => {
       '',
       expect.stringContaining('minutes=60'),
     )
+  })
+
+  it('shows a friendly translated message instead of the raw OTP 429 error', () => {
+    renderApp()
+    const onError = vi.mocked(useIsochrone).mock.lastCall![0]!
+    act(() => onError(new OtpError(429)))
+    expect(screen.getByText('Too many requests from this network. Please wait a minute and try again.')).toBeInTheDocument()
+    expect(screen.queryByText('OTP 429')).not.toBeInTheDocument()
+  })
+
+  it('shows a friendly translated message for OTP 503 (busy/timeout)', () => {
+    renderApp()
+    const onError = vi.mocked(useIsochrone).mock.lastCall![0]!
+    act(() => onError(new OtpError(503)))
+    expect(screen.getByText('The route server is busy right now. Please try again in a moment.')).toBeInTheDocument()
+    expect(screen.queryByText('OTP 503')).not.toBeInTheDocument()
   })
 })
 

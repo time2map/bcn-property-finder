@@ -2,6 +2,13 @@ import type { MultiPolygon } from 'geojson'
 
 export type OtpMode = 'foot' | 'cycling' | 'driving' | 'transit'
 
+export class OtpError extends Error {
+  constructor(public readonly status: number) {
+    super(`OTP ${status}`)
+    this.name = 'OtpError'
+  }
+}
+
 const OTP_MODES: Record<OtpMode, string> = {
   foot: 'WALK',
   cycling: 'BICYCLE',
@@ -75,7 +82,7 @@ export async function fetchOtpDuration(
     numItineraries: mode === 'transit' ? getTransitNumItineraries() : '1',
   })
   const res = await fetch(`${getOtpBaseUrl()}/otp/routers/default/plan?${params}`)
-  if (!res.ok) throw new Error(`OTP ${res.status}`)
+  if (!res.ok) throw new OtpError(res.status)
   const data = (await res.json()) as {
     plan: { itineraries: Array<{ duration: number }> }
   }
@@ -95,7 +102,7 @@ export async function fetchOtpIsochrone(
     modes: 'WALK,TRANSIT',
   })
   const res = await fetch(`${getOtpBaseUrl()}/otp/traveltime/isochrone?${params}`)
-  if (!res.ok) throw new Error(`OTP ${res.status}`)
+  if (!res.ok) throw new OtpError(res.status)
   const data = (await res.json()) as { features: Array<{ geometry: MultiPolygon }> }
   return data.features[0].geometry
 }

@@ -1,4 +1,5 @@
 import { lazy, Suspense, useEffect, useState } from 'react'
+import { useTranslation } from 'react-i18next'
 import { loadNamespace } from './i18n'
 import { useMediaQuery } from '@mantine/hooks'
 import { Notification, SegmentedControl } from '@mantine/core'
@@ -26,6 +27,7 @@ import { PHONE_QUERY } from './services/phoneConfig'
 import { usePinsStore } from './store/pinsStore'
 import { useUrlState } from './hooks/useUrlState'
 import { useIsochrone } from './hooks/useIsochrone'
+import { OtpError } from './services/otp'
 import { usePinAnalytics } from './hooks/usePinAnalytics'
 import { features } from './features'
 import { afterFirstPaint } from './services/firstPaint'
@@ -80,8 +82,17 @@ export function App() {
   useSheetMapPadding(sheetOn)
   useVisualViewportVar(isMobile)
 
+  const { t } = useTranslation()
+
   useIsochrone((err) => {
-    setErrorMsg(err.message)
+    const key = err instanceof OtpError
+      ? err.status === 429
+        ? 'error.rateLimited'
+        : err.status === 503 || err.status === 504
+          ? 'error.busy'
+          : 'error.generic'
+      : 'error.generic'
+    setErrorMsg(t(key))
     setTimeout(() => setErrorMsg(null), 4000)
   })
 
@@ -93,7 +104,7 @@ export function App() {
   const errorNotification = errorMsg && (
     <Notification
       color="red"
-      title="Could not update isochrone"
+      title={t('error.title')}
       onClose={() => setErrorMsg(null)}
       style={{ position: 'fixed', bottom: 16, right: 16, zIndex: 1000, maxWidth: 320 }}
     >
