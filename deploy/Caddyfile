@@ -1,7 +1,7 @@
 # Caddy on the VPS: the static frontend + the edge API (TODO-059). TLS certificates are
 # issued automatically (Let's Encrypt) once the DNS A records point at this server.
 
-livability.time2map.com {
+(static_frontend) {
 	root * /srv/www
 	encode zstd gzip
 
@@ -16,6 +16,17 @@ livability.time2map.com {
 	# SPA fallback.
 	try_files {path} /index.html
 	file_server
+}
+
+livability.time2map.com {
+	import static_frontend
+}
+
+# Preview on the VPS provider hostname (VITE_OTP_URL=https://1ii2k82.cserverhost.cloud):
+# serves the map and proxies the isochrone endpoint on the same origin (no CORS).
+1ii2k82.cserverhost.cloud {
+	reverse_proxy /otp/traveltime/isochrone api:8787
+	import static_frontend
 }
 
 # Only the isochrone endpoint is public; everything else on this host is 404.
