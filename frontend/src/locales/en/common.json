@@ -15,6 +15,12 @@
     "label": "Language",
     "switch": "Change language"
   },
+  "error": {
+    "title": "Could not update the map",
+    "rateLimited": "Too many requests from this network. Please wait a minute and try again.",
+    "busy": "The route server is busy right now. Please try again in a moment.",
+    "generic": "The commute zone could not be calculated. Please try again."
+  },
   "about": {
     "title": "About",
     "what": "Every home in Barcelona and its metropolitan area, coloured by how well it fits your own conditions: noise, walking distance to everyday services, access to the centre, price and climate risks.",

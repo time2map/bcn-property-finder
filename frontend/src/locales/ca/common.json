@@ -15,6 +15,12 @@
     "label": "Llengua",
     "switch": "Canvia de llengua"
   },
+  "error": {
+    "title": "No s'ha pogut actualitzar el mapa",
+    "rateLimited": "Massa sol·licituds des d'aquesta xarxa. Espera un minut i torna-ho a provar.",
+    "busy": "El servidor de rutes està ocupat ara mateix. Torna-ho a provar d'aquí a un moment.",
+    "generic": "No s'ha pogut calcular la zona de desplaçament. Torna-ho a provar."
+  },
   "about": {
     "title": "Quant a",
     "what": "Tots els habitatges de Barcelona i la seva àrea metropolitana, acolorits segons com s'adapten a les teves condicions: soroll, distància a peu als serveis quotidians, accés al centre, preu i riscos climàtics.",

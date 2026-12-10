@@ -15,6 +15,12 @@
     "label": "Idioma",
     "switch": "Cambiar de idioma"
   },
+  "error": {
+    "title": "No se pudo actualizar el mapa",
+    "rateLimited": "Demasiadas solicitudes desde esta red. Espera un minuto y vuelve a intentarlo.",
+    "busy": "El servidor de rutas está ocupado ahora mismo. Inténtalo de nuevo en un momento.",
+    "generic": "No se pudo calcular la zona de desplazamiento. Inténtalo de nuevo."
+  },
   "about": {
     "title": "Acerca de",
     "what": "Todas las viviendas de Barcelona y su área metropolitana, coloreadas según cuánto se ajustan a tus condiciones: ruido, distancia a pie a los servicios cotidianos, acceso al centro, precio y riesgos climáticos.",
