@@ -25,8 +25,12 @@ livability.time2map.com {
 # Preview on the VPS provider hostname (VITE_OTP_URL=https://1ii2k82.cserverhost.cloud):
 # serves the map and proxies the isochrone endpoint on the same origin (no CORS).
 1ii2k82.cserverhost.cloud {
-	reverse_proxy /otp/traveltime/isochrone api:8787
-	import static_frontend
+	handle /otp/traveltime/isochrone {
+		reverse_proxy api:8787
+	}
+	handle {
+		import static_frontend
+	}
 }
 
 # Only the isochrone endpoint is public; everything else on this host is 404.

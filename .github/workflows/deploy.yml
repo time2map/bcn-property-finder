@@ -97,4 +97,5 @@ jobs:
           VPS_HOST: ${{ secrets.VPS_HOST }}
           VPS_USER: ${{ secrets.VPS_USER }}
         run: |
-          ssh "$VPS_USER@$VPS_HOST" 'cd /opt/livability && docker compose build api && docker compose up -d'
+          # compose up -d does not recreate Caddy when only the bind-mounted Caddyfile changes.
+          ssh "$VPS_USER@$VPS_HOST" 'cd /opt/livability && docker compose build api && docker compose up -d && docker compose restart caddy'
