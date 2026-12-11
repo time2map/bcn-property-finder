@@ -3,6 +3,7 @@ import { useMediaQuery } from '@mantine/hooks'
 import { Trans, useTranslation } from 'react-i18next'
 import { features } from '../../features'
 import { buildCtaUrl } from '../../services/ctaLink'
+import { PRIVACY_POLICY_URL } from '../../services/mapCredit'
 import { PHONE_QUERY } from '../../services/phoneConfig'
 import { useAboutStore } from '../../store/aboutStore'
 import { SourcesTable } from './SourcesTable'
@@ -59,6 +60,9 @@ export function AboutDialog() {
       <section>
         <Text fw={700} size="sm">{tl('dialog.privacyTitle')}</Text>
         <Text size="xs" mt={2}>{tl('dialog.privacy')}</Text>
+        <Text size="xs" mt={6}>
+          <Anchor href={PRIVACY_POLICY_URL} target="_blank" rel="noopener" inherit>{tl('credit.privacy')} ↗︎</Anchor>
+        </Text>
       </section>
       <section>
         <Text fw={700} size="sm">{tl('dialog.contactTitle')}</Text>

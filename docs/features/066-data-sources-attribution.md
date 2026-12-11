@@ -20,7 +20,9 @@ our own app and repo: no requests to third parties.
    the line covered a strip of a small map, so it is shown first and folds into a small «©» button after 5 s or at
    the first touch of the map (the collapse the OSMF attribution guidelines allow: shown first, findable afterwards,
    here also in «About»). A tap on «©» opens it again, «×» folds it back. The fold/unfold is animated (~0.18 s, the line slides out of the «©»; none with reduced motion). On the phone the credit sits above the colour legend. Replaces the raw-HTML credit in the filter panel and in the about
-   sheet (no `dangerouslySetInnerHTML`).
+   sheet (no `dangerouslySetInnerHTML`). The line ends with a `Privacy Policy ↗︎` link to
+   `https://time2map.com/privacy-policy` (the time2map policy covers its subdomains); the same link closes the
+   Privacy section of the dialog.
 3. **About / Data sources always reachable** — an info button in `BrandBar` (desktop); the mobile button stays.
    One component: Modal on desktop, Drawer on mobile. Sections: About, Data sources (table), Licences and
    disclaimers, Privacy (what leaves the browser), Contact, Language.
