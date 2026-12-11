@@ -22,8 +22,9 @@ our own app and repo: no requests to third parties.
    here also in «About»). A tap on «©» opens it again, «×» folds it back. The fold/unfold is animated (~0.18 s, the line slides out of the «©»; none with reduced motion). On the phone the credit sits above the colour legend. Replaces the raw-HTML credit in the filter panel and in the about
    sheet (no `dangerouslySetInnerHTML`). The line ends with a `Privacy Policy ↗︎` link to
    `https://time2map.com/privacy-policy` (the time2map policy covers its subdomains); the same link closes the
-   Privacy section of the dialog and sits under the conditions panel (`.filter-panel__legal`: below the scrolling
-   body on desktop, at the end of the sheet on a phone).
+   Privacy section of the dialog, sits under the title in the brand bar (`.brand-legal`, so it is in view on the
+   first visit too) and ends the conditions sheet on a phone (`.filter-panel__legal`), where the brand bar gives way
+   to the search pill after the onboarding.
 3. **About / Data sources always reachable** — an info button in `BrandBar` (desktop); the mobile button stays.
    One component: Modal on desktop, Drawer on mobile. Sections: About, Data sources (table), Licences and
    disclaimers, Privacy (what leaves the browser), Contact, Language.

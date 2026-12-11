@@ -1226,10 +1226,13 @@ body {
 
 /* Body of the filter panel: scrolls under the fixed tabs. */
 .filter-panel__body { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; scrollbar-gutter: stable; padding-right: 2px; }
-/* The privacy policy link under the body: it does not scroll away on desktop. */
-.filter-panel__legal { flex: none; display: block; width: fit-content; margin-top: 10px; font-size: 12px; line-height: 1.3; color: #6b7280; text-decoration: none; }
-.filter-panel__legal:hover { color: var(--ink); text-decoration: underline; }
-.filter-panel__legal:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+/* The privacy policy link: under the title in the brand bar, and at the end of the phone's sheet. */
+.brand-text { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.brand-legal, .filter-panel__legal { width: fit-content; color: #6b7280; text-decoration: none; white-space: nowrap; }
+.brand-legal { font-size: 11px; line-height: 1; }
+.filter-panel__legal { font-size: 12px; line-height: 1.3; }
+.brand-legal:hover, .filter-panel__legal:hover { color: var(--ink); text-decoration: underline; }
+.brand-legal:focus-visible, .filter-panel__legal:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
 
 /* Building card: fixed header, scrolling body (the address and the close button never scroll away). */
 .building-card { display: flex; flex-direction: column; max-height: calc(100vh - 96px); overflow: hidden; }
@@ -1438,6 +1441,8 @@ html, body { overscroll-behavior: none; }
   .your-conditions__change { min-height: 44px; padding: 0 2px; }
   .advanced-settings__head { min-height: 44px; }
   .filter-panel__legal { display: flex; align-items: center; min-height: 44px; margin-top: 4px; }
+  .brand-legal { position: relative; }
+  .brand-legal::after { content: ""; position: absolute; inset: -12px -8px; }
   .mantine-Tabs-tab { min-height: 44px; }
   .area-row { min-height: 64px; }
   .areas-list__more { min-height: 44px; }
