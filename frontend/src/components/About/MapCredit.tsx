@@ -1,12 +1,11 @@
 import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { MAP_CREDIT, PRIVACY_POLICY_URL } from '../../services/mapCredit'
+import { MAP_CREDIT } from '../../services/mapCredit'
 import { useAboutStore } from '../../store/aboutStore'
 
 /**
  * The credit line on the map (TODO-066, docs/DATA_LICENSES.md section 6): always visible, never collapsed (ODbL asks
- * for it without a click). Each part links to its source; "Data sources" opens the full list; the last link is the
- * time2map privacy policy.
+ * for it without a click). Each part links to its source; "Data sources" opens the full list.
  *
  * `compact` (the phone, where the line would cover a strip of a small map): the line is shown first and folds into a
  * small "©" button after a few seconds or at the first touch of the map; a tap on "©" opens it again. This is the
@@ -42,8 +41,6 @@ export function MapCredit({ className = '', compact = false }: { className?: str
       <button type="button" className="map-credit__more" title={t('credit.open')} onClick={() => setOpen(true)}>
         {t('credit.sources')}
       </button>
-      {' · '}
-      <a href={PRIVACY_POLICY_URL} target="_blank" rel="noopener">{t('credit.privacy')} ↗︎</a>
     </>
   )
   if (!compact) {

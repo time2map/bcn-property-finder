@@ -23,14 +23,6 @@ describe('MapCredit', () => {
     expect(screen.getByRole('link', { name: '© Dirección General del Catastro' })).toBeInTheDocument()
   })
 
-  it('links to the time2map privacy policy in a new tab', () => {
-    render(<MapCredit />)
-    const link = screen.getByRole('link', { name: /Privacy Policy/ })
-    expect(link).toHaveAttribute('href', 'https://time2map.com/privacy-policy')
-    expect(link).toHaveAttribute('target', '_blank')
-    expect(link).toHaveAttribute('rel', expect.stringContaining('noopener'))
-  })
-
   it('opens the data sources dialog', () => {
     useAboutStore.setState({ open: false })
     render(<MapCredit />)
@@ -104,15 +96,6 @@ describe('AboutDialog', () => {
     expect(dialog).toHaveTextContent(/not affiliated with, and not endorsed by/)
     expect(dialog).toHaveTextContent(/not official cadastral information/i)
     expect(dialog).toHaveTextContent(/ODbL 1\.0/)
-  })
-
-  it('links to the time2map privacy policy under "What leaves your browser"', async () => {
-    wrap(<AboutDialog />)
-    const dialog = await screen.findByRole('dialog')
-    const link = within(dialog).getByRole('link', { name: /Privacy Policy/ })
-    expect(link).toHaveAttribute('href', 'https://time2map.com/privacy-policy')
-    expect(link).toHaveAttribute('target', '_blank')
-    expect(link).toHaveAttribute('rel', expect.stringContaining('noopener'))
   })
 
   it('says that street flooding has no licence', async () => {
