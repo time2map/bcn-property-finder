@@ -100,4 +100,19 @@ describe('FilterPanel', () => {
     expect(screen.getByTestId('conditions-editor')).toBeTruthy()
     expect(screen.queryByTestId('areas-list')).toBeNull()
   })
+
+  it('in the phone sheet it ends with a link to the time2map privacy policy, on both tabs, in a new tab', () => {
+    render(<MantineProvider><FilterPanel embedded /></MantineProvider>)
+    const link = screen.getByRole('link', { name: /Privacy Policy/ })
+    expect(link.getAttribute('href')).toBe('https://time2map.com/privacy-policy')
+    expect(link.getAttribute('target')).toBe('_blank')
+    expect(link.getAttribute('rel')).toContain('noopener')
+    fireEvent.click(screen.getByRole('tab', { name: 'Your areas' }))
+    expect(screen.getByRole('link', { name: /Privacy Policy/ })).toBeTruthy()
+  })
+
+  it('the desktop panel has no privacy link of its own: the brand bar above it carries it', () => {
+    render(<MantineProvider><FilterPanel /></MantineProvider>)
+    expect(screen.queryByRole('link', { name: /Privacy Policy/ })).toBeNull()
+  })
 })

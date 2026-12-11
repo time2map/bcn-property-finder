@@ -20,6 +20,16 @@ describe('BrandBar', () => {
     expect(link).toHaveAttribute('target', '_blank')
   })
 
+  it('has the time2map privacy policy link under the title, opening in a new tab', () => {
+    render(<BrandBar />)
+    const link = screen.getByRole('link', { name: /Privacy Policy/ })
+    expect(link).toHaveAttribute('href', 'https://time2map.com/privacy-policy')
+    expect(link).toHaveAttribute('target', '_blank')
+    expect(link.getAttribute('rel')).toContain('noopener')
+    const title = screen.getByRole('heading', { level: 1 })
+    expect(title.compareDocumentPosition(link) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
+  })
+
   it('has a search button to the right of the title that toggles the search field', () => {
     useSearchStore.setState({ open: false })
     render(<BrandBar />)
