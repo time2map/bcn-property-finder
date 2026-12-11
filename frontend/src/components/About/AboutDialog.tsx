@@ -60,8 +60,12 @@ export function AboutDialog() {
       <section>
         <Text fw={700} size="sm">{tl('dialog.privacyTitle')}</Text>
         <Text size="xs" mt={2}>{tl('dialog.privacy')}</Text>
+        <Text size="xs" mt={6}>{tl('dialog.analytics')}</Text>
         <Text size="xs" mt={6}>
           <Anchor href={PRIVACY_POLICY_URL} target="_blank" rel="noopener" inherit>{tl('credit.privacy')} ↗︎</Anchor>
+          {' · '}
+          {/* The banner of time2map.com/embed/consent.js opens on this click; the dialog gets out of its way. */}
+          <Anchor component="button" type="button" inherit data-consent-open onClick={onClose}>{tl('credit.cookies')}</Anchor>
         </Text>
       </section>
       <section>

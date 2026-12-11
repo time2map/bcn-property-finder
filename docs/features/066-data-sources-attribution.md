@@ -24,7 +24,13 @@ our own app and repo: no requests to third parties.
    `https://time2map.com/privacy-policy` (the time2map policy covers its subdomains); the same link closes the
    Privacy section of the dialog, sits under the title in the brand bar (`.brand-legal`, so it is in view on the
    first visit too) and ends the conditions sheet on a phone (`.filter-panel__legal`), where the brand bar gives way
-   to the search pill after the onboarding.
+   to the search pill after the onboarding. Next to it in the brand bar, the sheet and the dialog is
+   "Cookie settings" (`data-consent-open`), which reopens the cookie banner. The banner and the analytics come
+   from one script shared with time2map.com (`https://time2map.com/embed/consent.js`, included in
+   `frontend/index.html`): the choice is one cookie for the site and its demos, and PostHog (hosted in the EU)
+   loads only after "Accept". The Privacy section of the dialog says so (`dialog.analytics`). The banner sits
+   bottom right above the credit line; on a phone under the search pill, and on the first visit there at the
+   bottom, over the lower part of the onboarding sheet (`.consent-banner.is-embed` in `index.css`).
 3. **About / Data sources always reachable** — an info button in `BrandBar` (desktop); the mobile button stays.
    One component: Modal on desktop, Drawer on mobile. Sections: About, Data sources (table), Licences and
    disclaimers, Privacy (what leaves the browser), Contact, Language.

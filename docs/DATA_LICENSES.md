@@ -269,7 +269,7 @@ publisher, dataset, year or update date, licence with a link, and "modified by t
 
 Also in the dialog: "not official, not endorsed", "not official cadastral information", the ODbL notice, a note that
 street flooding has no licence, what leaves the browser (ICGC, OpenFreeMap, the terrain service and Geoapify see the
-IP), and the contact (Alexander Semenov, info@time2map.com).
+IP; PostHog analytics, hosted in the EU, only after "Accept" in the cookie banner), and the contact (Alexander Semenov, info@time2map.com).
 
 **In context:** building card (Catastro credit and "not official"; noise source), locals' opinion (Barcelona City
 Council, CC BY 4.0, small samples marked), sale price (INCASOL), address results (Geoapify and OSM).

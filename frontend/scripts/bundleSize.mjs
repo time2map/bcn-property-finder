@@ -3,7 +3,8 @@ import { readFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 
 // Size of the JavaScript a visitor downloads before the page can start (TODO-058): the scripts and the modulepreload
-// links of dist/index.html, gzipped. Chunks that are loaded later (lazy layers, workers) do not count.
+// links of dist/index.html, gzipped. Chunks that are loaded later (lazy layers, workers) do not count, and neither
+// does a classic script marked `async` (the time2map cookie banner): the page starts without waiting for it.
 
 /** The .js files index.html loads at start, as given in it ("/bcn/assets/index-x.js"). */
 export function initialScripts(html) {
@@ -12,6 +13,9 @@ export function initialScripts(html) {
     const isScript = /^<script/i.test(tag)
     const isPreload = /rel=["']modulepreload["']/i.test(tag)
     if (!isScript && !isPreload) continue
+    // attributes without their values, so that "async" inside an address is not taken for the attribute
+    const bare = tag.replace(/=\s*(["']).*?\1/g, '')
+    if (isScript && /\sasync(?=[\s/>])/i.test(bare) && !/type=["']module["']/i.test(tag)) continue
     const ref = tag.match(/\b(?:src|href)=["']([^"']+\.js)["']/i)
     if (ref) found.add(ref[1])
   }

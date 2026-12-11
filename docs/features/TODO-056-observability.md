@@ -9,6 +9,10 @@ spike we would learn about a failure from a tweet. The app also does not tell wh
 
 ## Decision
 
+> Note, 2026-12-11: web analytics now come from the script shared with time2map.com
+> (`https://time2map.com/embed/consent.js`, see 066): a cookie banner, and PostHog (hosted in the EU) only after
+> "Accept". The Plausible plan below predates it; errors and uptime are still open.
+
 - **Analytics**: cookie-less, privacy-first, no consent banner needed — **Plausible self-hosted** on our
   server (docker compose, `local-docs/architecture/06-server.md`); Cloudflare Web Analytics as the zero-setup
   stopgap if 054 step 0 lands first. Page views + a handful of custom events: quiz completed, preset

@@ -19,7 +19,7 @@ import { PRIVACY_POLICY_URL } from '../../services/mapCredit'
 
 /**
  * The conditions panel: a glass panel on desktop; with `embedded` (the phone's bottom sheet) just its content.
- * The sheet ends with the time2map privacy policy link; on desktop the brand bar above the panel carries it.
+ * The sheet ends with the time2map privacy policy link and "Cookie settings"; on desktop the brand bar above the panel carries it.
  */
 export function FilterPanel({ embedded = false }: { embedded?: boolean }) {
   const { noiseLayerVisible, setNoiseLayerVisible } = useStore()
@@ -98,9 +98,10 @@ export function FilterPanel({ embedded = false }: { embedded?: boolean }) {
       )}
       </div>
       {embedded && (
-        <a className="filter-panel__legal" href={PRIVACY_POLICY_URL} target="_blank" rel="noopener">
-          {tl('credit.privacy')} ↗︎
-        </a>
+        <div className="filter-panel__legal">
+          <a className="legal-link" href={PRIVACY_POLICY_URL} target="_blank" rel="noopener">{tl('credit.privacy')} ↗︎</a>
+          <button type="button" className="legal-link" data-consent-open>{tl('credit.cookies')}</button>
+        </div>
       )}
     </Paper>
   )
