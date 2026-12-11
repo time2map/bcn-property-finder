@@ -66,7 +66,7 @@ npm test                # vitest run --coverage
 npm run lint            # eslint
 npm run typecheck       # tsc -b --noEmit
 npm run build           # tsc + vite build + build-area-start.mjs + build-share-images.mjs
-npm run check:bundle    # enforces initialJsGzipKB budget from package.json (550 KB gzip)
+npm run check:bundle    # enforces initialJsGzipKB budget from package.json (551 KB gzip)
 npm run audit:score     # score audit over the data files; run after every data rebuild or default change
 npm run update:basemap  # refresh the copied ICGC style
 ```
