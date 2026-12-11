@@ -100,4 +100,14 @@ describe('FilterPanel', () => {
     expect(screen.getByTestId('conditions-editor')).toBeTruthy()
     expect(screen.queryByTestId('areas-list')).toBeNull()
   })
+
+  it('ends with a link to the time2map privacy policy, on both tabs, opening in a new tab', () => {
+    render(<MantineProvider><FilterPanel /></MantineProvider>)
+    const link = screen.getByRole('link', { name: /Privacy Policy/ })
+    expect(link.getAttribute('href')).toBe('https://time2map.com/privacy-policy')
+    expect(link.getAttribute('target')).toBe('_blank')
+    expect(link.getAttribute('rel')).toContain('noopener')
+    fireEvent.click(screen.getByRole('tab', { name: 'Your areas' }))
+    expect(screen.getByRole('link', { name: /Privacy Policy/ })).toBeTruthy()
+  })
 })

@@ -15,11 +15,16 @@ import { MatchColoursSwitch } from './MatchColoursSwitch'
 import { AdvancedSettings } from './AdvancedSettings'
 import { BestAreasControls } from '../BestZones/BestAreasControls'
 import { features } from '../../features'
+import { PRIVACY_POLICY_URL } from '../../services/mapCredit'
 
-/** The conditions panel: a glass panel on desktop; with `embedded` (the phone's bottom sheet) just its content. */
+/**
+ * The conditions panel: a glass panel on desktop; with `embedded` (the phone's bottom sheet) just its content.
+ * It ends with the time2map privacy policy link, under the scrolling body, so on desktop it is always in view.
+ */
 export function FilterPanel({ embedded = false }: { embedded?: boolean }) {
   const { noiseLayerVisible, setNoiseLayerVisible } = useStore()
   const { t } = useTranslation('panel')
+  const { t: tl } = useTranslation('legal')
   const tab = useSheetStore((s) => s.tab)
   const setTab = useSheetStore((s) => s.setTab)
 
@@ -92,6 +97,9 @@ export function FilterPanel({ embedded = false }: { embedded?: boolean }) {
       </Stack>
       )}
       </div>
+      <a className="filter-panel__legal" href={PRIVACY_POLICY_URL} target="_blank" rel="noopener">
+        {tl('credit.privacy')} ↗︎
+      </a>
     </Paper>
   )
 }
