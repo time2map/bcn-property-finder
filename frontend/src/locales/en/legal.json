@@ -1,6 +1,7 @@
 {
   "credit": {
     "privacy": "Privacy Policy",
+    "cookies": "Cookie settings",
     "label": "Map credits",
     "sources": "Data sources",
     "open": "Open the data sources and licences"
@@ -18,6 +19,7 @@
     "odbl": "Walking times, the services and places on the map, and the points-of-interest file are derived from OpenStreetMap and are offered under the Open Database Licence (ODbL 1.0). We will send the derived data on request. Other sources keep their own licences and are not relicensed.",
     "privacyTitle": "What leaves your browser",
     "privacy": "Your conditions and settings stay in this browser. To draw the map, your browser asks ICGC, OpenFreeMap and the terrain service for map tiles, and the address search sends what you type to Geoapify. Those services can see your IP address.",
+    "analytics": "With your consent we also measure how the map is used with PostHog, an analytics service hosted in the EU. It loads only after you press Accept in the cookie banner; until then, and if you decline, nothing is sent to it.",
     "contactTitle": "Contact",
     "contact": "Questions, corrections or a request to change how a source is credited: {{name}}, <mail>{{email}}</mail>.",
     "close": "Close"

@@ -1,6 +1,7 @@
 {
   "credit": {
     "privacy": "Política de privacidad",
+    "cookies": "Configuración de cookies",
     "label": "Créditos del mapa",
     "sources": "Fuentes de datos",
     "open": "Abrir las fuentes de datos y licencias"
@@ -18,6 +19,7 @@
     "odbl": "Los tiempos a pie, los servicios y lugares del mapa y el archivo de puntos de interés derivan de OpenStreetMap y se ofrecen bajo la Open Database Licence (ODbL 1.0). Enviaremos los datos derivados si se solicitan. Las demás fuentes conservan su propia licencia y no se relicencian.",
     "privacyTitle": "Qué sale de tu navegador",
     "privacy": "Tus condiciones y ajustes se quedan en este navegador. Para dibujar el mapa, tu navegador pide teselas al ICGC, a OpenFreeMap y al servicio de relieve, y la búsqueda de direcciones envía lo que escribes a Geoapify. Esos servicios pueden ver tu dirección IP.",
+    "analytics": "Con tu consentimiento también medimos cómo se usa el mapa con PostHog, un servicio de analítica alojado en la UE. Solo se carga después de pulsar Accept en el aviso de cookies; hasta entonces, y si lo rechazas, no se le envía nada.",
     "contactTitle": "Contacto",
     "contact": "Preguntas, correcciones o una solicitud para cambiar cómo se cita una fuente: {{name}}, <mail>{{email}}</mail>.",
     "close": "Cerrar"

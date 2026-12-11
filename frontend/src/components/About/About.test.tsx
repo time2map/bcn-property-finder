@@ -115,6 +115,15 @@ describe('AboutDialog', () => {
     expect(link).toHaveAttribute('rel', expect.stringContaining('noopener'))
   })
 
+  it('says that analytics (PostHog, hosted in the EU) start only after Accept, with a way back to the banner', async () => {
+    wrap(<AboutDialog />)
+    const dialog = await screen.findByRole('dialog')
+    expect(dialog).toHaveTextContent(/PostHog/)
+    expect(dialog).toHaveTextContent(/hosted in the EU/i)
+    expect(dialog).toHaveTextContent(/only after you press Accept/i)
+    expect(within(dialog).getByRole('button', { name: 'Cookie settings' })).toHaveAttribute('data-consent-open')
+  })
+
   it('says that street flooding has no licence', async () => {
     wrap(<AboutDialog />)
     const dialog = await screen.findByRole('dialog')

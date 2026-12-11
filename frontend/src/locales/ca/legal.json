@@ -1,6 +1,7 @@
 {
   "credit": {
     "privacy": "Política de privadesa",
+    "cookies": "Configuració de galetes",
     "label": "Crèdits del mapa",
     "sources": "Fonts de dades",
     "open": "Obre les fonts de dades i les llicències"
@@ -18,6 +19,7 @@
     "odbl": "Els temps a peu, els serveis i llocs del mapa i el fitxer de punts d’interès deriven d’OpenStreetMap i s’ofereixen sota l’Open Database Licence (ODbL 1.0). Enviarem les dades derivades si ho demanes. Les altres fonts conserven la seva llicència i no es rellicencien.",
     "privacyTitle": "Què surt del teu navegador",
     "privacy": "Les teves condicions i ajustos es queden en aquest navegador. Per dibuixar el mapa, el navegador demana tessel·les a l’ICGC, a OpenFreeMap i al servei de relleu, i la cerca d’adreces envia el que escrius a Geoapify. Aquests serveis poden veure la teva adreça IP.",
+    "analytics": "Amb el teu consentiment també mesurem com es fa servir el mapa amb PostHog, un servei d’analítica allotjat a la UE. Només es carrega després de prémer Accept a l’avís de galetes; fins llavors, i si ho rebutges, no se li envia res.",
     "contactTitle": "Contacte",
     "contact": "Preguntes, correccions o una sol·licitud per canviar com es cita una font: {{name}}, <mail>{{email}}</mail>.",
     "close": "Tanca"

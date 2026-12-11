@@ -111,8 +111,14 @@ describe('FilterPanel', () => {
     expect(screen.getByRole('link', { name: /Privacy Policy/ })).toBeTruthy()
   })
 
+  it('the phone sheet also ends with "Cookie settings", which reopens the cookie banner', () => {
+    render(<MantineProvider><FilterPanel embedded /></MantineProvider>)
+    expect(screen.getByRole('button', { name: 'Cookie settings' }).hasAttribute('data-consent-open')).toBe(true)
+  })
+
   it('the desktop panel has no privacy link of its own: the brand bar above it carries it', () => {
     render(<MantineProvider><FilterPanel /></MantineProvider>)
     expect(screen.queryByRole('link', { name: /Privacy Policy/ })).toBeNull()
+    expect(screen.queryByRole('button', { name: 'Cookie settings' })).toBeNull()
   })
 })

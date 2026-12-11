@@ -7,7 +7,7 @@ import { BrandMenu } from './BrandMenu'
 
 /**
  * Top-left brand mini-panel: the time2map agency mark (coral, links to time2map.com) + the page
- * heading "Barcelona livability map" as the single <h1> with the small time2map privacy policy link under it,
+ * heading "Barcelona livability map" as the single <h1> with the small time2map privacy policy link and "Cookie settings" under it,
  * a search button that opens the search field under it (044) and a Share button (TODO-053). Glass style: see
  * .app-brand / .top-panel.
  * On a phone it is only the first-visit header; after the onboarding the search pill takes over (TODO-062).
@@ -36,7 +36,11 @@ export function BrandBar() {
       </a>
       <div className="brand-text">
         <h1 className="app-title" title={t('brand.title')}>{t('brand.short')}</h1>
-        <a className="brand-legal" href={PRIVACY_POLICY_URL} target="_blank" rel="noopener">{tl('credit.privacy')} ↗︎</a>
+        <div className="brand-legal">
+          <a className="legal-link" href={PRIVACY_POLICY_URL} target="_blank" rel="noopener">{tl('credit.privacy')} ↗︎</a>
+          {/* reopens the cookie banner of time2map.com/embed/consent.js (see index.html) */}
+          <button type="button" className="legal-link" data-consent-open>{tl('credit.cookies')}</button>
+        </div>
       </div>
       <button
         type="button"

@@ -30,6 +30,15 @@ describe('BrandBar', () => {
     expect(title.compareDocumentPosition(link) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
   })
 
+  it('has a "Cookie settings" button next to the privacy link that reopens the cookie banner', () => {
+    render(<BrandBar />)
+    // time2map.com/embed/consent.js opens the banner for any element with data-consent-open
+    const button = screen.getByRole('button', { name: 'Cookie settings' })
+    expect(button).toHaveAttribute('data-consent-open')
+    const link = screen.getByRole('link', { name: /Privacy Policy/ })
+    expect(link.compareDocumentPosition(button) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
+  })
+
   it('has a search button to the right of the title that toggles the search field', () => {
     useSearchStore.setState({ open: false })
     render(<BrandBar />)
